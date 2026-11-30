@@ -1,21 +1,12 @@
-# Zwischenlicht V7 — Spielstand und Online-Option
+# V7 Betrieb und Einrichtung
 
-## Aktuell nutzbarer Modus
+Datenbank und Tabellen sind installiert. `backend.sql` dokumentiert die Ursprungsschema-Migration; nicht erneut ausfuehren. Die nachfolgende Migration erlaubt `anon` ausschliesslich `EXECUTE` auf `public.zw7_open_day()` (serverseitige Kalenderzeit); kein anonymer Zugriff auf Spielstaende oder Tagebuecher.
 
-- `index.html` bleibt eine eigenstaendige GitHub-Pages-Webseite ohne aktives Backend. `CLOUD_CONFIG=null` verhindert Cloud-Aufrufe. Die Vorschau hat einen separaten Speicherschluessel.
-- Lokale Datumsfreigabe in Europe/Berlin und strikte Kapitelreihenfolge. Verpasste Tage koennen nachgeholt werden. Abgeschlossene Entscheidungen koennen erneut gelesen, nicht im regulaeren Spiel geaendert werden.
-- Alle acht Raetsel speichern ihren Zwischenstand. Export/Import einer privaten Spielstand-Datei erlaubt einen manuellen Geraetewechsel. Der Reisetagebuch-Export enthaelt nur die Kapitelwahl und Raetselstatus, keine Rohdaten des Raetsels. `spielleiter.html` kann dieses Tagebuch ohne Anmeldung anzeigen; die Datei wird nur lokal gelesen.
-- Lokale Daten sind nicht manipulationssicher. Alle Kapitel sind Teil des HTML-Codes. Kein Spoilerschutz gegen Quellcode-Inspektion.
-- Kein Spielername, keine E-Mail-Adresse, kein Zugangsschluessel, kein Spielstand und keine privaten Chatdaten im Repository.
+## Konten
+Im Supabase-Dashboard des freigegebenen allgemeinen Projekts unter Authentication > Users > Add user > Create new user je ein Konto mit E-Mail-Adresse und sicherem Passwort erstellen. Bei bekannter und autorisierter Adresse kann der Betreiber die manuelle Bestaetigung beim Anlegen verwenden; keine Bestaetigung fremder Adressen vortaeuschen. Das Mail-Setup und andere Projekte unveraendert lassen. Anmeldedaten privat mitteilen, niemals committen.
 
-## Optionaler Online-Modus (noch NICHT aktiviert)
+Spielerin: Spielstand & Reisetagebuch oeffnen, E-Mail und Passwort eingeben, Online verbinden, Speicherung bewusst bestaetigen.
+Spielleiter: spielleiter.html oeffnen, eigenes Konto anmelden, eigene UUID kopieren und der Spielerin schicken. Sie setzt die Freigabe selbst und kann diese beenden.
 
-Die beiden vorhandenen Supabase-Projekte waren am 30.11.2026 pausiert. Es wurde keines veraendert, reaktiviert oder neu angelegt. Das SQL und die Client-Option sind vorbereitet, aber die SQL-Ausfuehrung und Integration mit Auth/RLS wurden noch nicht live verifiziert. Nicht vor einem positiven Berechtigungs- und Synchronisationstest aktivieren.
-
-1. Ein dafuer freigegebenes aktives Supabase-Projekt auswaehlen, vorzugsweise getrennt vom Maze-Projekt. Keine kostenpflichtige Anlage ohne Zustimmung.
-2. `backend.sql` als dedizierte, nichtdestruktive Migration anwenden; vorher Namen auf Kollisionen pruefen. Data-API fuer das Projekt muss erreichbar sein. Tabellen haben RLS mit Eigentumspruefung; die Leseansicht kann nur explizit geteilte Journale abrufen. Funktionen arbeiten mit Security Invoker. Die serverseitige Datums- und Reihenfolgepruefung greift bei jedem gespeicherten Stand, nicht bei der Auslieferung des oeffentlichen HTML.
-3. Zwei getrennte, bestaetigte Auth-Konten (Spielerin, Spielleiter) anlegen; Zugangsdaten nicht ins Repository schreiben. In beiden HTML-Dateien `const CLOUD_CONFIG=null;` durch eine Konfiguration mit Projekt-URL und **publishable key** ersetzen. Niemals Service-Role-/Secret-Key in HTML oder GitHub. Der JS-SDK ist auf 2.119.2 gepinnt und wird nur beim Verbinden geladen.
-4. Zuerst Testkonten verwenden: 30.11. keine neue Entscheidung; serverseitig alle kuenftigen Kapitel ablehnen; chronologische Reihenfolge und unveraenderliche abgeschlossene Entscheidungen pruefen. Browser-Synchronisation, Revision-Konflikte, Wiederaufnahme nach Offline-Zeit und Wechsel des Geraets testen. Fremdzugriff auf `zw7_saves` ablehnen; Tagebuch vor Freigabe nicht lesbar; nach Freigabe nur Lesezugriff, keine Raetsel-Rohdaten, nach Widerruf erneuter Abruf nicht moeglich. Security Advisors auswerten. Kein echter Spielstand als Testdaten verwenden.
-5. Erst nach bestandener Integration und Freigabe aktivieren. Spielerin meldet sich an und bestaetigt Online-Speicherung. Spielleiter meldet sich getrennt an und gibt seine UUID an die Spielerin; diese setzt die Freigabe bewusst und kann sie widerrufen. Lokaler Export bleibt verfuegbar. Bereits geteilte oder heruntergeladene Kopien koennen nicht zurueckgerufen werden.
-
-Bei Synchronisationsfehlern bleibt der lokale Stand erhalten; Revisionen verhindern stilles Ueberschreiben neuerer Serverstaende. Konflikte werden angezeigt. Der Online-Modus ist kein Schutz vor dem Lesen zukuenftiger Inhalte im oeffentlichen Quellcode. Fuer diese Anforderung muessten auch Kapiteltexte, Bilder und Loesungen serverseitig nach Datum und Zustand ausgeliefert werden.
+## Pruefung
+Browser-Logik lokal mit simulierter Schnittstelle getestet; Live-Anmeldung mit beiden echten Konten noch offen. Bei Problemen bleibt das lokale Spiel uneingeschraenkt benutzbar. Keine produktiven Testdaten in der Datenbank.
