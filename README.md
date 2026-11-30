@@ -1,15 +1,15 @@
-# Zwischenlicht - V7 (Advent 2026)
+# Zwischenlicht - V8 (Advent 2026)
 
-## Spielen
-- Kalender: https://litewolf2026.github.io/Zwischenlicht/
+## Adventskalender
 - Spielleiter: https://litewolf2026.github.io/Zwischenlicht/spielleiter.html
-- Der Kalender speichert automatisch lokal, auch ohne Konto. Export/Import bleibt verfuegbar.
-- Die Online-Option verwendet Supabase Auth, die bestehende Datenbank und ausschliesslich einen publishable API key. Keine Service-Role-Schluessel oder Zugangsdaten im Repository.
-- Die Serverzeit wird auch ohne Login abgefragt; offline gilt der letzte bestaetigte Tag, andernfalls die Geraetezeit. Inhalte im oeffentlichen HTML sind kein absichtssicherer Spoilerschutz.
-- Fuer Online-Speicherung getrennte, bestaetigte Konten im Supabase-Dashboard (Authentication > Users > Add user > Create new user) einrichten. Kein automatischer Versand von Einladungen oder Bestaetigungsmails; keine globale Auth-Konfiguration geaendert. Ein Konto fuer Spielerin und eines fuer Leser. Die Spielerin entscheidet, ob sie den Lesern Zugriff auf ihr Tagebuch gibt.
+- Mit dem vorhandenen Spielleiterkonto anmelden. Ein Abenteuer benennen, einen persoenlichen Link erstellen und diesen privat weitergeben.
+- Die Spielerin braucht kein Konto und kein Passwort. Der Link enthaelt im URL-Fragment einen zufaelligen, 256 Bit starken Schluessel. Der Server speichert nur dessen SHA-256-Pruefsumme. Die Linkkopie bleibt im Browser des Spielleiters; den Link auch privat sichern. Nicht oeffentlich teilen.
+- Jeder Link hat einen eigenen Spielstand, Zwischenstaende und chronologische Datumsfreigabe. Automatische Sicherung, lokaler Puffer, konfliktgeschuetzte Revisionen. Nur bereits serverseitig freigegebene Tage sind offline verfuegbar. Der Spielleiter sieht Entscheidungen und Raetselstaende, kann keinen Spielstand aendern, aber einen Link sperren.
+- Vorschau: Im angemeldeten Spielleiterbereich beliebige Tage oeffnen. Separater lokaler Vorschau-Spielstand, kein Schreibzugriff auf echte Durchgaenge. Kapitel stehen weiterhin im oeffentlichen HTML; kein vollstaendiger Quellcode-Spoilerschutz.
+- Fruehere Konten und V7-Spielstaende wurden nicht geloescht. Der bisherige Kontomodus bleibt unter index.html?konto=1 verfuegbar.
 
-## Pruefstand
-- Alle 24 Kapitel und acht Raetsel in zwei Browsergroessen abgeschlossen. Raetsel-Zwischenstaende, Wiederaufnahme und beide Enden geprueft.
-- Datenbankmigration und RLS-Tests auf dem aktiven Projekt bestanden, inklusive Datumssperre, freiwilliger Freigabe und Widerruf.
-- Browser-Integration der Online-Logik mit simuliertem Supabase-Client bestanden. Echte Auth-Anmeldung und End-to-End-Synchronisation muessen nach Einrichtung der beiden Konten im Live-Browser bestaetigt werden.
-- Lokale Nutzung ist davon unabhaengig.
+## Backend
+Supabase: V7-Schema bleibt erhalten; V8 ergaenzt die Migration zwischenlicht_v8_separate_link_runs mit zw8_admins, zw8_runs und den invoker-RPCs zw8_create, zw8_load, zw8_save. RLS und Spaltenrechte trennen authentifizierte Spielleiter von anonymen Link-Aufrufen. Ein einzelnes bestaetigtes Betreiberkonto wurde in zw8_admins zugelassen. Keine Service-Role-Schluessel oder persoenlichen Linkschluessel im Repository.
+
+## Pruefung
+Live-PostgreSQL-Rollbacktests prueften zwei getrennte Durchgaenge, Schluessel- und Zugriffstrennung, Datumssperre, Revisionskonflikte und Sperrung. Browsertests mit simulierten API-Antworten prueften Link-Erstellung, Spieleransicht, Geraetewechsel, Raetselzwischenstand, Nachholen, Offline-Puffer, Konfliktbehandlung und Vorschau. Echter End-to-End-Test ueber GitHub Pages noch ausstehend.
