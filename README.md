@@ -35,3 +35,11 @@ In Chromium mit Desktop- und Smartphone-Viewport wurden zwei vollständige Durch
 - Spielerfigur erhält keine vorgegebenen gesprochenen Sätze mehr; bestehende Entscheidungs- und Rückrufstruktur sowie Produktions-Speicherschlüssel bleiben kompatibel. V4-Vorschau verwendet einen separaten Speicherstand.
 - Chromium: 1366×768 und 390×844, alle 24 Tage und alle acht Rätsel jeweils ohne Lösungshilfe abgeschlossen (Bildrätsel per Tastatur, übrige Rätsel per Klick/Eingabe). Kein horizontaler Seitenüberlauf oder JavaScript-Fehler. 24 Entscheidungen und vier Kartenstücke im simulierten Speicher geprüft. Datumsfreischaltung vor/nach Berliner Monatswechsel, 15. und 24. Dezember getestet. Lokale Navigation durch Umgebung gesperrt: HTML direkt geladen, Browserspeicher und Testzeit simuliert; tatsächlicher Live-Test V4 steht aus.
 - Diese Version liegt auf v4-adventure und ist noch nicht auf GitHub Pages veröffentlicht.
+
+
+## V5 – Personalisierte Weihnachtsfassung (Entwicklungsbranch)
+
+- Wald: 17 × 13 Felder; zusammenhängendes Wegenetz mit 99 begehbaren Feldern, 12 Verzweigungen, neun Sackgassen, zwei Schleifen, kürzester Lösungsweg 54 Schritte. Nebel und markantes goldenes Sternentor; Legende und große Richtungstasten.
+- Beide Weihnachtswelten erhalten eigene eingebettete WebP-Illustrationen. Nach der Schlussentscheidung erscheint das gewählte Motiv mit dem Ergebnis und der Widmung in einer eigenen Schlussansicht.
+- Dialoge und Handlungsanschlüsse gezielt überarbeitet. Entscheidungsschlüssel, Datumssperre, Produktionsspeicherschlüssel und Rätselmechaniken außer dem Wald beibehalten. Keine privaten Chatprotokolle oder Profile im Repository.
+- Browserprüfung: 1366 × 768 und 390 × 844; je alle 24 Tage und Entscheidungen, Wald jeweils ohne Hilfe mit absichtlichem Umweg und anschließendem Rückweg gelöst; sieben unveränderte Rätsel über die Lösungshilfe abgeschlossen. Beide finale Bilder geladen, keine JavaScript-Fehler, kein horizontaler Seitenüberlauf. Berliner Monatswechsel und Finale nach ausgelassenen Tagen geprüft. Uhrzeit und lokaler Speicher simuliert. V5 noch nicht als Live-Seite getestet.
