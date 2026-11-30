@@ -26,3 +26,12 @@ In Chromium mit Desktop- und Smartphone-Viewport wurden zwei vollständige Durch
 - Bildrätsel an Tag 4 und 15 verwenden illustrierte Bildbereiche. Tag 4 bietet zusätzlich eine Zoom-Funktion. Die Spiegelaufgabe verändert vier gezielt ausgewählte Gegenstände im selben Bild.
 - Die 24 Episoden, Entscheidungslogik, Datumsfreigabe und der bisherige Speicherschlüssel wurden beibehalten.
 - Chromium-Regression: Desktop (1280×900) und Smartphone (390×844) jeweils alle 24 Tage und Entscheidungen, beide Bildrätsel per Tastatur gelöst, übrige sechs Rätsel über den Lösungspfad freigegeben; keine JavaScript-Fehler, kein horizontaler Seitenüberlauf. Datumssperre am Berliner Monatswechsel und am 24.12. geprüft. HTML direkt in Chromium geladen, Uhrzeit und LocalStorage simuliert. Kein erneuter Test der veröffentlichten GitHub-Pages-Seite für V3, da main unverändert bleibt.
+
+
+## V4 – Adventure-Feinschliff
+
+- Dachboden und Kellergewölbe sowie vier Tierporträts sind als zusätzliche eingebettete WebP-Illustrationen umgesetzt. Die Reisewelten des Finales bleiben Vektorgrafiken.
+- Alle acht Rätsel überarbeitet: 6 Fundstücke, 9 Puzzleteile, 6 Runenoptionen, 9 Zutaten, variabler Caesar-Schlüssel (4), 6 Spiegelunterschiede mit Einzelbild-Großansicht, 13×11-Nebel-Labyrinth (32 Schritte auf dem kürzesten Weg), logisches Wegweiser-Rätsel.
+- Spielerfigur erhält keine vorgegebenen gesprochenen Sätze mehr; bestehende Entscheidungs- und Rückrufstruktur sowie Produktions-Speicherschlüssel bleiben kompatibel. V4-Vorschau verwendet einen separaten Speicherstand.
+- Chromium: 1366×768 und 390×844, alle 24 Tage und alle acht Rätsel jeweils ohne Lösungshilfe abgeschlossen (Bildrätsel per Tastatur, übrige Rätsel per Klick/Eingabe). Kein horizontaler Seitenüberlauf oder JavaScript-Fehler. 24 Entscheidungen und vier Kartenstücke im simulierten Speicher geprüft. Datumsfreischaltung vor/nach Berliner Monatswechsel, 15. und 24. Dezember getestet. Lokale Navigation durch Umgebung gesperrt: HTML direkt geladen, Browserspeicher und Testzeit simuliert; tatsächlicher Live-Test V4 steht aus.
+- Diese Version liegt auf v4-adventure und ist noch nicht auf GitHub Pages veröffentlicht.
